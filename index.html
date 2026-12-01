@@ -96,29 +96,13 @@
     }
 
     /* Анимация лент при развязывании */
-    .ribbon-vertical {
-      transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.6s ease;
-    }
-    .ribbon-horizontal {
-      transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.6s ease;
-    }
-    .bow-loops {
-      transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.6s ease;
-    }
+    .ribbon-vertical { transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.6s ease; }
+    .ribbon-horizontal { transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.6s ease; }
+    .bow-loops { transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.6s ease; }
 
-    /* Класс, который добавляется при клике */
-    .door.opened .ribbon-vertical {
-      transform: translateY(-100px);
-      opacity: 0;
-    }
-    .door.opened .ribbon-horizontal {
-      transform: translateX(100px);
-      opacity: 0;
-    }
-    .door.opened .bow-loops {
-      transform: scale(0.5) translateY(50px);
-      opacity: 0;
-    }
+    .door.opened .ribbon-vertical { transform: translateY(-100px); opacity: 0; }
+    .door.opened .ribbon-horizontal { transform: translateX(100px); opacity: 0; }
+    .door.opened .bow-loops { transform: scale(0.5) translateY(50px); opacity: 0; }
 
     /* Холст для стирания */
     .scratch-canvas {
@@ -129,20 +113,12 @@
       cursor: pointer;
       z-index: 20;
     }
-
-    #testBtn {
-      margin-top: 50px; padding: 15px 30px; font-size: 18px;
-      background: linear-gradient(135deg, #d4af37, #f1c40f, #b8860b);
-      color: #000; border: none; border-radius: 8px;
-      cursor: pointer; font-weight: bold; box-shadow: 0 4px 15px rgba(0,0,0,0.6);
-    }
   </style>
 </head>
 <body>
 
-  <h1>Happy Holidays,honey</h1>
+  <h1>Happy Holidays, honey</h1>
   <div class="calendar" id="calendar"></div>
-  <button id="testBtn">Включить тестовый режим (для проверки)</button>
 
   <script>
     const isAdult = confirm("WARNING: This content contains 18+ material. Are you 18 or older?");
@@ -151,13 +127,10 @@
       document.body.innerHTML = "<h1 style='color:white; text-align:center; margin-top:50px;'>Access Denied (18+)</h1>";
     } else {
       const calendar = document.getElementById('calendar');
-      let isTestMode = false; 
 
-      // Сложный SVG-код реалистичного атласного банта с бликами и тенями
       const bowSVG = `
         <svg class="bow-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
           <defs>
-            <!-- Градиенты для объема (Атлас) -->
             <linearGradient id="ribV" x1="0" y1="0" x2="1" y2="0">
               <stop offset="0%" stop-color="#660000"/>
               <stop offset="20%" stop-color="#ff1a1a"/>
@@ -189,166 +162,168 @@
             </radialGradient>
           </defs>
 
-          <!-- Вертикальная лента -->
           <g class="ribbon-vertical">
             <rect x="44" y="0" width="12" height="100" fill="url(#ribV)"/>
           </g>
-
-          <!-- Горизонтальная лента -->
           <g class="ribbon-horizontal">
             <rect x="0" y="44" width="100" height="12" fill="url(#ribH)"/>
           </g>
-
-          <!-- Петли и хвосты банта -->
           <g class="bow-loops">
-            <!-- Левый хвост -->
             <path d="M 45 50 L 15 90 Q 10 95 15 98 L 35 98 Q 25 80 50 55 Z" fill="url(#bowGradL)" filter="drop-shadow(2px 4px 4px rgba(0,0,0,0.5))"/>
-            <!-- Правый хвост -->
             <path d="M 55 50 L 85 90 Q 90 95 85 98 L 65 98 Q 75 80 50 55 Z" fill="url(#bowGradR)" filter="drop-shadow(-2px 4px 4px rgba(0,0,0,0.5))"/>
-            
-            <!-- Левая петля -->
             <path d="M 48 50 C 5 20, 5 80, 48 55 C 20 55, 20 45, 48 50 Z" fill="url(#bowGradL)" filter="drop-shadow(3px 4px 5px rgba(0,0,0,0.6))"/>
-            <path d="M 20 40 Q 35 48 45 50" stroke="rgba(255,255,255,0.4)" stroke-width="2" fill="none"/> <!-- Блик -->
-            
-            <!-- Правая петля -->
+            <path d="M 20 40 Q 35 48 45 50" stroke="rgba(255,255,255,0.4)" stroke-width="2" fill="none"/>
             <path d="M 52 50 C 95 20, 95 80, 52 55 C 80 55, 80 45, 52 50 Z" fill="url(#bowGradR)" filter="drop-shadow(-3px 4px 5px rgba(0,0,0,0.6))"/>
-            <path d="M 80 40 Q 65 48 55 50" stroke="rgba(255,255,255,0.4)" stroke-width="2" fill="none"/> <!-- Блик -->
-
-            <!-- Центральный узел -->
+            <path d="M 80 40 Q 65 48 55 50" stroke="rgba(255,255,255,0.4)" stroke-width="2" fill="none"/>
             <rect x="42" y="40" width="16" height="20" rx="4" fill="url(#knotGrad)" filter="drop-shadow(0 2px 4px rgba(0,0,0,0.8))"/>
-            <path d="M 44 42 Q 50 46 56 42" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" fill="none"/> <!-- Блик на узле -->
+            <path d="M 44 42 Q 50 46 56 42" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" fill="none"/>
           </g>
         </svg>
       `;
 
-      function renderCalendar() {
-        calendar.innerHTML = ''; 
+      // СПИСОК ПОДАРКОВ (24 штуки)
+      const surprises = [
+        "1. Photo: your name written on my chest",
+        "2. Exclusive private session + 15 minutes of free control over my toy",
+        "3. A mention in my Telegram channel",
+        "4. Photo in lingerie",
+        "5. A discount for my club",
+        "6. A request of your (the member’s) choice—within reason",
+        "7. A hot photo",
+        "8. A 1-minute video",
+        "9. 10 days of free access to my Telegram channel",
+        "10. A recording of a private session at no extra cost",
+        "11. 5 minutes of free control over my toy",
+        "12. A discount for my Snapchat",
+        "13. Choice of show: oil show or \"wet\" show",
+        "14. Stylist role (choosing my outfit for the next day’s show)",
+        "15. A 20-minute Telegram call",
+        "16. A discount for my \"Lord\" or \"Prince\" fan club tiers",
+        "17. A lovely compliment",
+        "18. Merry Christmas",
+        "19. Special bonus",
+        "20. Secret surprise 😉",
+        "21. Mystery gift",
+        "22. Sweet compliment",
+        "23. VIP treatment",
+        "24. Happy New Year! 🎄"
+      ];
 
-        const surprises = [
-          "Photo: Your name on my chest", "Private show discount", "My Club discount",
-          "Shoutout in my TG channel", "Fan club quest", "TG video call",
-          "Show of your choice", "Lingerie photo", "New Year themed video ;)",
-          "Subscribe on Stripchat for full fan club access", "TG access for 10 days",
-          "Exclusive private show discount", "Romantic voice story (live)",
-          "Member's wish (within limits)", "Hot photo", "1-minute video",
-          "Free private recording", "Free toy control for 10 mins",
-          "Private discount + free toy control", "Secret surprise 😉",
-          "Special bonus", "Mystery gift", "Sweet compliment", "Merry Christmas! 🎄"
-        ];
+      const doorWidth = 140;
+      const doorHeight = 140;
 
-        const doorWidth = 140;
-        const doorHeight = 140;
+      const today = new Date();
+      const currentMonth = today.getMonth() + 1; 
+      const currentDay = today.getDate();
 
-        const today = new Date();
-        const currentMonth = today.getMonth() + 1; 
-        const currentDay = today.getDate();
-
-        for (let i = 1; i <= 24; i++) {
-          const door = document.createElement('div');
-          door.className = 'door';
-          
-          let isLocked = false;
-          if (!isTestMode) {
-            if (currentMonth !== 12 || currentDay < i) {
-              isLocked = true;
-              door.classList.add('locked');
-            }
+      for (let i = 1; i <= 24; i++) {
+        const door = document.createElement('div');
+        door.className = 'door';
+        
+        // ЛОГИКА "СКОЛЬЗЯЩЕГО ОКНА":
+        // Окошко с номером i открывается в день i и остается открытым на следующий день (i + 1).
+        // Например: i=1 откроется 1 и 2 декабря. i=2 откроется 2 и 3 декабря.
+        // Если сегодняшний день МЕНЬШЕ номера окошка - оно закрыто.
+        // Если сегодняшний день БОЛЬШЕ (i + 1) - оно тоже закрыто (архивируется).
+        let isLocked = true;
+        
+        if (currentMonth === 12) {
+          if (currentDay === i || currentDay === i + 1) {
+            isLocked = false;
           }
-
-          const content = document.createElement('div');
-          content.className = 'content';
-          content.textContent = surprises[i - 1]; 
-          door.appendChild(content);
-          
-          const ribbonContainer = document.createElement('div');
-          ribbonContainer.className = 'ribbon-container';
-          
-          if (isLocked) {
-            ribbonContainer.innerHTML = `<div style="position:absolute; top:15px; width:100%; text-align:center; font-size:45px;">🔒</div>`;
-          } else {
-            ribbonContainer.innerHTML = bowSVG; 
-          }
-          door.appendChild(ribbonContainer);
-
-          const canvas = document.createElement('canvas');
-          canvas.className = 'scratch-canvas';
-          canvas.width = doorWidth; 
-          canvas.height = doorHeight;
-          
-          const ctx = canvas.getContext('2d');
-          
-          const gradient = ctx.createLinearGradient(0, 0, doorWidth, doorHeight);
-          gradient.addColorStop(0, '#fdfbf7'); 
-          gradient.addColorStop(0.5, '#f4ebd8'); 
-          gradient.addColorStop(1, '#e2d2b5'); 
-          
-          ctx.fillStyle = gradient;
-          ctx.fillRect(0, 0, doorWidth, doorHeight);
-          
-          ctx.fillStyle = '#a67c00'; 
-          ctx.font = 'bold 55px "Playfair Display", Georgia, serif';
-          ctx.textAlign = 'center';
-          ctx.textBaseline = 'middle';
-          ctx.fillText(i, doorWidth / 2, doorHeight / 2 + 5);
-
-          let isDrawing = false;
-          let isOpened = false;
-
-          const isOpenedBefore = localStorage.getItem('door_' + i);
-          if (isOpenedBefore) {
-            ctx.clearRect(0, 0, doorWidth, doorHeight); 
-            door.classList.add('opened'); 
-            isOpened = true;
-          }
-
-          const erase = (e) => {
-            if (!isDrawing) return;
-            const rect = canvas.getBoundingClientRect();
-            const x = (e.clientX || e.touches[0].clientX) - rect.left;
-            const y = (e.clientY || e.touches[0].clientY) - rect.top;
-            
-            ctx.globalCompositeOperation = 'destination-out';
-            ctx.beginPath();
-            ctx.arc(x, y, 20, 0, Math.PI * 2); 
-            ctx.fill();
-          };
-
-          const handleStart = (e) => {
-            if (isLocked) return;
-            if (!isOpened) {
-              isOpened = true;
-              door.classList.add('opened'); // Запускаем анимацию развязывания
-              localStorage.setItem('door_' + i, 'opened');
-              return; 
-            }
-            isDrawing = true; 
-            erase(e); 
-          };
-
-          canvas.addEventListener('mousedown', handleStart);
-          canvas.addEventListener('mousemove', erase);
-          canvas.addEventListener('mouseup', () => isDrawing = false);
-          canvas.addEventListener('mouseleave', () => isDrawing = false);
-          
-          canvas.addEventListener('touchstart', (e) => { 
-            handleStart(e);
-            if (isDrawing) e.preventDefault(); 
-          });
-          canvas.addEventListener('touchmove', (e) => { erase(e); e.preventDefault(); });
-          canvas.addEventListener('touchend', () => isDrawing = false);
-
-          door.appendChild(canvas);
-          calendar.appendChild(door);
         }
+
+        // Если сегодня 25 декабря и позже — все окошки уже закрыты (прошли свой срок)
+        
+        if (isLocked) {
+          door.classList.add('locked');
+        }
+
+        const content = document.createElement('div');
+        content.className = 'content';
+        content.textContent = surprises[i - 1]; 
+        door.appendChild(content);
+        
+        const ribbonContainer = document.createElement('div');
+        ribbonContainer.className = 'ribbon-container';
+        
+        if (isLocked) {
+          ribbonContainer.innerHTML = `<div style="position:absolute; top:15px; width:100%; text-align:center; font-size:45px;">🔒</div>`;
+        } else {
+          ribbonContainer.innerHTML = bowSVG; 
+        }
+        door.appendChild(ribbonContainer);
+
+        const canvas = document.createElement('canvas');
+        canvas.className = 'scratch-canvas';
+        canvas.width = doorWidth; 
+        canvas.height = doorHeight;
+        
+        const ctx = canvas.getContext('2d');
+        
+        const gradient = ctx.createLinearGradient(0, 0, doorWidth, doorHeight);
+        gradient.addColorStop(0, '#fdfbf7'); 
+        gradient.addColorStop(0.5, '#f4ebd8'); 
+        gradient.addColorStop(1, '#e2d2b5'); 
+        
+        ctx.fillStyle = gradient;
+        ctx.fillRect(0, 0, doorWidth, doorHeight);
+        
+        ctx.fillStyle = '#a67c00'; 
+        ctx.font = 'bold 55px "Playfair Display", Georgia, serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(i, doorWidth / 2, doorHeight / 2 + 5);
+
+        let isDrawing = false;
+        let isOpened = false;
+
+        const isOpenedBefore = localStorage.getItem('door_' + i);
+        if (isOpenedBefore) {
+          ctx.clearRect(0, 0, doorWidth, doorHeight); 
+          door.classList.add('opened'); 
+          isOpened = true;
+        }
+
+        const erase = (e) => {
+          if (!isDrawing) return;
+          const rect = canvas.getBoundingClientRect();
+          const x = (e.clientX || e.touches[0].clientX) - rect.left;
+          const y = (e.clientY || e.touches[0].clientY) - rect.top;
+          
+          ctx.globalCompositeOperation = 'destination-out';
+          ctx.beginPath();
+          ctx.arc(x, y, 20, 0, Math.PI * 2); 
+          ctx.fill();
+        };
+
+        const handleStart = (e) => {
+          if (isLocked) return;
+          if (!isOpened) {
+            isOpened = true;
+            door.classList.add('opened'); 
+            localStorage.setItem('door_' + i, 'opened');
+            return; 
+          }
+          isDrawing = true; 
+          erase(e); 
+        };
+
+        canvas.addEventListener('mousedown', handleStart);
+        canvas.addEventListener('mousemove', erase);
+        canvas.addEventListener('mouseup', () => isDrawing = false);
+        canvas.addEventListener('mouseleave', () => isDrawing = false);
+        
+        canvas.addEventListener('touchstart', (e) => { 
+          handleStart(e);
+          if (isDrawing) e.preventDefault(); 
+        });
+        canvas.addEventListener('touchmove', (e) => { erase(e); e.preventDefault(); });
+        canvas.addEventListener('touchend', () => isDrawing = false);
+
+        door.appendChild(canvas);
+        calendar.appendChild(door);
       }
-
-      renderCalendar();
-
-      document.getElementById('testBtn').addEventListener('click', () => {
-        isTestMode = !isTestMode; 
-        document.getElementById('testBtn').textContent = isTestMode ? "Выключить тестовый режим" : "Включить тестовый режим (для проверки)";
-        renderCalendar(); 
-      });
     }
   </script>
 </body>
